@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelScout AI - Competitor Intelligence Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <i class="fa-solid fa-compass-drafting logo-icon"></i>
+                    <span>IntelScout <strong class="gradient-text">AI</strong></span>
+                </div>
+                <p class="subtitle">Competitor Intelligence Fleet</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" id="btn-dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#" class="nav-item" id="btn-history"><i class="fa-solid fa-folder-open"></i> Report History</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Kaggle AI Agents Capstone</p>
+                <div class="track-badge">Agents for Business</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="title-section">
+                    <h1>Competitor Intelligence Dashboard</h1>
+                    <p class="greeting">Scrape, analyze, and validate competitor activities autonomously.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="status-indicator idle" id="global-status">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">System Idle</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section class="view-panel active" id="dashboard-view">
+                <!-- Search Input Panel -->
+                <div class="card search-card glass">
+                    <h3><i class="fa-solid fa-magnifying-glass"></i> Launch Autonomous Research Fleet</h3>
+                    <p class="card-desc">Enter competitor names separated by commas. The orchestrator will search, crawl, analyze, validate, and report findings.</p>
+                    <div class="search-form-group">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-building input-icon"></i>
+                            <input type="text" id="competitor-input" placeholder="e.g. OpenAI, Anthropic, Cohere" value="OpenAI, Anthropic">
+                        </div>
+                        <button class="btn btn-primary" id="btn-run-pipeline">
+                            <span class="btn-text">Execute Run</span>
+                            <i class="fa-solid fa-rocket"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Agent Run Progress Log (Hidden by default) -->
+                <div class="card progress-card glass hidden" id="pipeline-progress-container">
+                    <h3><i class="fa-solid fa-gears"></i> Autonomous Pipeline Agent Status</h3>
+                    
+                    <div class="agent-pipeline-steps">
+                        <!-- Step 1 -->
+                        <div class="step-card" id="step-research">
+                            <div class="step-icon"><i class="fa-solid fa-search"></i></div>
+                            <div class="step-details">
+                                <h4>Research Agent</h4>
+                                <p class="step-status">Waiting...</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="step-card" id="step-analyze">
+                            <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div class="step-details">
+                                <h4>Analysis Agent</h4>
+                                <p class="step-status">Waiting...</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="step-card" id="step-critic">
+                            <div class="step-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="step-details">
+                                <h4>Critic Agent (Guardrails)</h4>
+                                <p class="step-status">Waiting...</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="step-card" id="step-report">
+                            <div class="step-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div class="step-details">
+                                <h4>Reporter Agent</h4>
+                                <p class="step-status">Waiting...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metrics Dashboard Widgets -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass">
+                        <div class="metric-icon blue"><i class="fa-solid fa-binoculars"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-title">Total Updates Crawled</span>
+                            <h2 class="metric-value" id="stat-total">0</h2>
+                        </div>
+                    </div>
+                    <div class="metric-card glass">
+                        <div class="metric-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-title">Passed Quality Validation</span>
+                            <h2 class="metric-value" id="stat-passed">0</h2>
+                        </div>
+                    </div>
+                    <div class="metric-card glass">
+                        <div class="metric-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-title">Flagged / Excluded Updates</span>
+                            <h2 class="metric-value" id="stat-failed">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Results Panel -->
+                <div class="results-section">
+                    <div class="section-title-bar">
+                        <h3><i class="fa-solid fa-bolt"></i> Gathered Intelligence Feed</h3>
+                        <a href="#" class="view-all-link hidden" id="download-report-btn"><i class="fa-solid fa-download"></i> Download Markdown</a>
+                    </div>
+                    
+                    <div id="results-placeholder" class="empty-state">
+                        <i class="fa-solid fa-network-wired placeholder-icon"></i>
+                        <p>No active intelligence findings. Enter competitors above and click "Execute Run".</p>
+                    </div>
+
+                    <div class="results-grid" id="results-grid"></div>
+                </div>
+            </section>
+
+            <!-- Report History View (Hidden by default) -->
+            <section class="view-panel" id="history-view">
+                <div class="card history-card glass">
+                    <h3><i class="fa-solid fa-folder-open"></i> Historical Reports Repository</h3>
+                    <p class="card-desc">Browse, view, and download previous intelligence run outputs.</p>
+                    
+                    <div class="history-list" id="history-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Interactive Report View Modal -->
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-lines"></i> Report Preview: <span id="modal-report-title"></span></h3>
+                <button class="btn-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body markdown-body" id="modal-report-content"></div>
+            <div class="modal-footer">
+                <a href="#" class="btn btn-secondary" id="modal-download-btn"><i class="fa-solid fa-download"></i> Download Report</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
